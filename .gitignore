@@ -1,0 +1,12 @@
+# 本机专属配置、状态、快照、扫描缓存、沙盒（不随仓库分享）
+local/
+
+# Python 缓存
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# 临时备份
+*.bak-*
+*.mar-tmp
