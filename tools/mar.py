@@ -182,10 +182,12 @@ def cmd_scan(m: Mar, a):
         print("\n未打场景标签（孤儿）共 %d 条（仅列前 10 条）：" % len(rep["untagged"]))
         for eid in rep["untagged"][:10]:
             print("  - " + eid)
+        print("  提示：请在 index/tags.json 为上述条目补充场景标签；若是刚新增的工具或流程，请向项目负责人草拟对应规则方案（确认后走 mar patch 写入）。")
     if rep["missing_summary"]:
         print("\n缺摘要共 %d 条（仅列前 10 条）：" % len(rep["missing_summary"]))
         for eid in rep["missing_summary"][:10]:
             print("  - " + eid)
+        print("  提示：请为上述条目补充首行说明或 docstring 摘要，方便 mar find 检索。")
     return EXIT_OK
 
 
