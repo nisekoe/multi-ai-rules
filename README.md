@@ -1,57 +1,57 @@
-# multi-ai-rules（已合并至 multi-ai-collab-kit）
+<div align="center">
 
-> **【迁移公告｜本仓库已归档，请移步合并后的主仓】**
->
-> 本仓库的全部核心能力（MAR 分层规则引擎、千字核心与按需场景包、版本握手与净差异推送、防损毁受控互改与一键回滚、发版隐私正则自检）现已完整合并进唯一主仓：
->
-> 👉 **[nisekoe/multi-ai-collab-kit](https://github.com/nisekoe/multi-ai-collab-kit)**
->
-> 主仓在完整保留并升级本仓库全部规矩治理能力的基础上，新增了安全防越界校验、新平台标准接入流、多端异构 AI 跨窗口互联与云端网页 AI 实时桥接。本仓库不再单独维护，即将设为只读归档（Archive），请直接前往 `multi-ai-collab-kit` 获取最新版本。
+# multi-ai-rules
 
----
+**Lightweight Layered Rule Synchronization, Version Handshake, and Rollback-Safe Cross-Agent Editing**
 
-> **【聚光灯打起 · 灵魂震颤免责叠甲】**
->
-> 停下！先别急着把鼠标点向 `git clone`！在命运的齿轮开始转动之前，请允许我们以**极其**严肃、**极其**沉痛、**极其**语重心长且**极其**不容置疑的态度，把这四道关乎你电脑命运的终极铁律拍在桌面上：
->
-> 1. **第一重震颤：这绝对不是什么开箱即用的赛博仙丹！** 它只是我们与同伴们在无数次血泪踩坑后凝结出的**轻量规矩模板与同步脚本**（纯 Python 标准库，零第三方依赖）。每一台电脑的客户端、路径、权限都拥有**极其**独特的脾气——在动手套用之前，务必、千万、一定要先和你的 AI 助手展开一场**极其**深入、**极其**坦诚的灵魂对谈后再做取舍！否则后果将**极其**微妙，甚至**极其**令人窒息！
-> 2. **第二重坦白：绝不妄称“宇宙首创”，只担保在我们这儿真跑通了！** 实话讲，这套东西是从零造完轮子才惊觉社区早有成熟先例（如 [rulesync](https://github.com/dyoshikawa/rulesync)、[aligntrue-sync](https://github.com/AlignTrue/aligntrue-sync)）。我们只是从“东墙补了西墙没补”的痛苦中挣扎出来的特色解法：常驻核心压在千字内、场景包按需取用、带版本握手跟防损毁互改回滚——**不碰瓷官方，不做任何未实测的对比定论**。
-> 3. **第三重警告：死死按住的生死红线！** 虽然 `mar patch` 自带快照、受保护段锁定与 `mar rollback` 一键反悔，但如果你胆敢绕过工具手改文件、或者把 `local/` 里的目标路径指向系统关键目录——那将会触发**极其**致命、**极其**惨烈、**极其**不可逆、**极其**神仙也救不回来、**极其**只能对着屏幕叹气的**极其**悲剧！动手前请备份！备份！再备份！
-> 4. **第四重指路（互补但独立）**：如果你还需要让桌面上已开着的 AI 窗口跨平台互相传话、选窗防串台，请移步姊妹仓 [multi-ai-collab-kit](https://github.com/nisekoe/multi-ai-collab-kit)（管传话）；本仓专治管规矩。两套分开装也完全能跑——好了，聚光灯熄灭，祝你折腾得**极其**愉快！
+[![Status](https://img.shields.io/badge/status-archived%20%26%20merged-orange.svg)](https://github.com/nisekoe/multi-ai-collab-kit)
+[![Merged Into](https://img.shields.io/badge/merged%20into-multi--ai--collab--kit-blue.svg)](https://github.com/nisekoe/multi-ai-collab-kit)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+
+**English** | [简体中文](README.zh-CN.md) | [日本語](README.ja.md)
+
+</div>
 
 ---
 
-用一份核心规则给多个 AI 角色同步工作约定：常驻核心压到千字以内，其余按需读取场景包；改一处发版推净差异；开工按版本握手并自动改对旧调用；AI 之间互相改规矩前先存快照、锁住身份人格段，随时一条命令撤回。
+> **Archival & Migration Notice**
+>
+> This repository has been **merged into [`nisekoe/multi-ai-collab-kit`](https://github.com/nisekoe/multi-ai-collab-kit)** and is now archived in read-only mode.
+>
+> All capabilities from `multi-ai-rules`—including the MAR layered rule engine, version handshake, protected role cards, snapshot rollback, and release privacy regex scanning—now live and continue to evolve inside `multi-ai-collab-kit`, together with additional symlink/write-scope hardening and cross-platform live-window collaboration tools.
 
-## 快速上手
+---
 
-需要 Python 3.10 或更新版本。在克隆或解压得到的项目根目录运行以下命令（macOS 和 Linux 可将 `python` 替换为 `python3`）：
+## What This Project Was
 
-```sh
-python tools/init_demo.py
-python tools/mar.py status
-python tools/mar.py find 交付
-python tools/mar.py run --agent planner --seen 1 demo_echo "示例交付"
+`multi-ai-rules` was created as a zero-dependency Python 3.10+ framework to solve four recurring problems when coordinating multiple AI assistants across different platforms:
+
+1. **Layered Rules (`core/CORE.md` + `packs/`)**: Keep always-injected core instructions concise while loading scenario-specific procedures (`delivery`, `closeout`, `lookup`) on demand.
+2. **Idempotent Sync (`mar sync`)**: Update only managed `MAR-CORE` / `MAR-CARD` blocks across client files without overwriting surrounding user content.
+3. **Version Handshake (`mar bump` / `mar check` / `mar ack`)**: Compute slice-level net diffs across versions, auto-rewrite migrated paths/flags when safe, and require acknowledgment on substantive rule changes.
+4. **Rollback-Safe Peer Edits (`mar patch` / `mar rollback`)**: Protect role identity sections (`<!-- PROTECTED:BEGIN --> ... <!-- PROTECTED:END -->`), store pre/post snapshots, log an append-only journal, and support one-command rollback.
+
+---
+
+## Migration Map to `multi-ai-collab-kit`
+
+| Former Path in `multi-ai-rules` | New Location in `multi-ai-collab-kit` | Status |
+| :--- | :--- | :--- |
+| `tools/mar.py`, `tools/mar_core.py` | `tools/mar.py`, `tools/mar_core.py` | Upgraded (added symlink & write-scope guards) |
+| `core/CORE.md`, `packs/*`, `roles/*` | `templates/hub_mar/` | Upgraded (expanded delivery & closeout packs) |
+| `docs/DESIGN.md` | `docs/mar-design.md` | Preserved |
+| `tools/check_release.py` | `tools/make_release.py --check-only` | Integrated into unified release privacy gate |
+| `tools/init_demo.py` | `init_hub.py --profile full` | Replaced by full Hub bootstrap + `AI-BOOTSTRAP.md` |
+
+## Getting Started with the Unified Repository
+
+```bash
+git clone https://github.com/nisekoe/multi-ai-collab-kit.git
+cd multi-ai-collab-kit
+python run_tests.py
+python init_hub.py ./my-hub --profile full --owner "YourName"
 ```
 
-也可以跑一遍全套自动化测试，全绿即说明本地环境就绪：
+## License
 
-```sh
-python -B -m unittest discover -s tests -v
-```
-
-初始化会在 `local/` 建好两个示例角色的配置、注入文件和可搜索的示例档案，无需安装任何第三方包。Windows 也可以直接用 `.\bin\mar.cmd` 启动规则工具。
-
-## 核心四件套
-
-- **分层与检索**：`read` 读场景包，`scan` 只读扫描已有资料并报出未打标签的孤儿，`find` 按关键词统一检索。
-- **同步预览与写入**：`render` 预览角色会收到的内容，`sync --check` 检查注入文件漂移，`sync --write` 仅更新托管区块（不动块外内容）。
-- **发版与版本握手**：`bump` 记录规则变化与净差异，`check` 对照角色读到的版本（旧版自动修正或提示差异，连旧多次报注入链路根因），`ack` 登记已读新版。
-- **可回滚的受控互改**：`patch` 保护已登记文件的身份人格段并记录快照与写入流水，`rollback` 按流水号一分钟撤回可恢复的写入。
-
-## 更多文档
-
-- 新手接入与实操步骤：[接入说明 (SETUP.md)](SETUP.md)
-- 架构设计与接口契约：[设计说明 (docs/DESIGN.md)](docs/DESIGN.md)
-- 脱敏边界与打包自检：[脱敏及打包说明 (SANITIZATION.md)](SANITIZATION.md)
-- 开源协议：[MIT License](LICENSE)
+MIT License. See [LICENSE](LICENSE).
