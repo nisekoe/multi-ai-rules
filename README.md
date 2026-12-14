@@ -1,4 +1,14 @@
-# multi-ai-rules
+# multi-ai-rules（已合并至 multi-ai-collab-kit）
+
+> **【迁移公告｜本仓库已归档，请移步合并后的主仓】**
+>
+> 本仓库的全部核心能力（MAR 分层规则引擎、千字核心与按需场景包、版本握手与净差异推送、防损毁受控互改与一键回滚、发版隐私正则自检）现已完整合并进唯一主仓：
+>
+> 👉 **[nisekoe/multi-ai-collab-kit](https://github.com/nisekoe/multi-ai-collab-kit)**
+>
+> 主仓在完整保留并升级本仓库全部规矩治理能力的基础上，新增了安全防越界校验、新平台标准接入流、多端异构 AI 跨窗口互联与云端网页 AI 实时桥接。本仓库不再单独维护，即将设为只读归档（Archive），请直接前往 `multi-ai-collab-kit` 获取最新版本。
+
+---
 
 > **【聚光灯打起 · 灵魂震颤免责叠甲】**
 >
